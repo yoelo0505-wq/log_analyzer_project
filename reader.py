@@ -28,9 +28,24 @@ def big_size_logs():
 
 def tag_size():
     list_logs = load_logs()
-    small_tag = "NORMAL_PACKET"
-    big_tag = "LARGE_PACKET"
     taged_list = [line+["NORMAL_PACKET"] if int(line[-1])>=5000 else line+["LARGE_PACKET"] for line in list_logs]
     
     return taged_list
-print(tag_size())
+
+
+def ips_inquiries():
+    list_logs = load_logs()
+    source_ip_list = [line[1] for line in list_logs]
+    dict_ips_inquiries = {ips: source_ip_list.count(ips) for ips in set(source_ip_list)}
+    return dict_ips_inquiries
+
+def time_check():
+    list_logs = load_logs()
+    time_format_list = [t_line[0].split(" ")[1][:2] for t_line in list_logs]
+    night_activity_list = []
+    for line in list_logs:
+        if line[0].split(" ")[1][:2] in ["00","01","02","03","04","05"]:
+            night_activity_list.append(line)
+
+    return night_activity_list
+  
